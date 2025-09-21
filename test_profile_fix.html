@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Save Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        input { padding: 8px; margin: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h1>Profile Save Fix Test</h1>
+    
+    <div class="test-section info">
+        <h3>Test Instructions</h3>
+        <p>1. Make sure your server is running (npm start)</p>
+        <p>2. Login to your account first</p>
+        <p>3. Run the database fix SQL in Supabase</p>
+        <p>4. Test the profile update functionality</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 1: Valid Display Name</h3>
+        <p>Try updating your display name to: "John Doe"</p>
+        <p><strong>Expected:</strong> Should save successfully</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 2: Invalid Characters</h3>
+        <p>Try updating your display name to: "User@#$"</p>
+        <p><strong>Expected:</strong> Should show validation error</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 3: Long Name</h3>
+        <p>Try updating your display name to a very long name (over 50 characters)</p>
+        <p><strong>Expected:</strong> Should show length validation error</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 4: Profile Picture</h3>
+        <p>Try uploading a profile picture</p>
+        <p><strong>Expected:</strong> Should save successfully</p>
+    </div>
+    
+    <div class="test-section">
+        <h3>Test 5: No Changes</h3>
+        <p>Try saving without making any changes</p>
+        <p><strong>Expected:</strong> Should show "No changes to save" error</p>
+    </div>
+    
+    <div class="test-section info">
+        <h3>Check Console Output</h3>
+        <p>Open browser Developer Tools (F12) and check the Console tab for debug messages:</p>
+        <ul>
+            <li><strong>Success:</strong> "Profile updated successfully"</li>
+            <li><strong>Error:</strong> Specific error messages</li>
+            <li><strong>Server logs:</strong> Check your terminal for server-side debug messages</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h3>Database Fix SQL</h3>
+        <p>Run this in your Supabase SQL Editor if you haven't already:</p>
+        <textarea style="width: 100%; height: 200px; font-family: monospace;">
+-- Complete Profile Table Setup
+DROP TABLE IF EXISTS public.profile CASCADE;
+
+CREATE TABLE public.profile (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
+    display_name TEXT,
+    profile_picture_url TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE UNIQUE INDEX idx_profile_user_id ON public.profile(user_id);
+
+ALTER TABLE public.profile DISABLE ROW LEVEL SECURITY;
+
+GRANT ALL ON public.profile TO authenticated;
+GRANT ALL ON public.profile TO anon;
+        </textarea>
+    </div>
+    
+    <div class="test-section success">
+        <h3>Success Indicators</h3>
+        <p>✅ Profile changes save without errors</p>
+        <p>✅ Success messages appear in console</p>
+        <p>✅ Changes persist after page refresh</p>
+        <p>✅ Validation errors show for invalid input</p>
+        <p>✅ No server errors in terminal</p>
+    </div>
+</body>
+</html>
